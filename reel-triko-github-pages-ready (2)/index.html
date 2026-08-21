@@ -1,0 +1,338 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#0f172a">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="REEL TRİKO">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+  <link rel="icon" type="image/png" sizes="512x512" href="icon-512.png">
+  <title>REEL TRİKO - Üretim Yönetimi</title>
+  <style>
+    :root{
+      --bg:#09111f;--sidebar:#0f172a;--panel:#111827;--panel2:#172033;--card:#182235;
+      --text:#f8fafc;--muted:#94a3b8;--border:#263247;--soft:#1c2738;--good:#34d399;
+      --danger:#f87171;--cyan:#38bdf8;--violet:#a78bfa;--amber:#f59e0b;--white:#fff;
+      --shadow:0 12px 30px rgba(0,0,0,.22)
+    }
+    *{box-sizing:border-box}
+    html,body{margin:0;padding:0;background:linear-gradient(180deg,#07101d,#111827);color:var(--text);
+      font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif}
+    .app{width:min(100%,1320px);margin:auto;padding:14px 14px calc(18px + env(safe-area-inset-bottom))}
+    .shell{display:grid;grid-template-columns:245px 1fr;gap:14px}
+    .sidebar{background:rgba(15,23,42,.97);border:1px solid var(--border);border-radius:24px;min-height:calc(100vh - 28px);
+      padding:15px;display:flex;flex-direction:column;box-shadow:var(--shadow)}
+    .brand{display:flex;align-items:center;gap:11px;padding:6px 4px 18px}
+    .logo{width:46px;height:46px;border-radius:15px;background:linear-gradient(145deg,#fff,#dbe4f0);color:#111827;display:grid;place-items:center;font-size:19px;font-weight:800}
+    .brand b{display:block}.brand span{font-size:11px;color:var(--muted)}
+    .nav{display:grid;gap:7px}
+    .nav button{border:1px solid transparent;background:transparent;color:var(--muted);padding:11px 12px;border-radius:14px;
+      text-align:left;font-size:13px;cursor:pointer;display:flex;gap:10px;align-items:center;transition:.18s}
+    .nav button:hover{background:#162238;color:#fff}
+    .nav button.active{background:linear-gradient(135deg,#26354c,#1a2638);color:#fff;border-color:#34435c}
+    .nav svg{width:18px;height:18px;flex:0 0 18px}
+    .sys{margin-top:auto;background:var(--panel2);border:1px solid var(--border);border-radius:16px;padding:12px}
+    .sys b{font-size:12px}.sys div{font-size:11px;color:var(--muted);margin-top:5px;line-height:1.5}
+
+    .main{display:grid;gap:14px}
+    .hero{background:
+      radial-gradient(circle at 85% 20%,rgba(56,189,248,.15),transparent 22%),
+      linear-gradient(135deg,#19243a,#111827 72%);
+      border:1px solid var(--border);border-radius:26px;padding:22px;display:flex;justify-content:space-between;gap:16px;box-shadow:var(--shadow)}
+    .hero small{letter-spacing:.15em;font-size:11px;color:var(--muted)}.hero h1{margin:6px 0 4px;font-size:26px}.hero p{margin:0;color:var(--muted);font-size:13px}
+    .plan-chip{height:max-content;border:1px solid #31506c;background:linear-gradient(135deg,#16324a,#13283d);border-radius:16px;padding:10px 13px;font-size:12px;
+      display:flex;align-items:center;gap:8px;color:#d9f3ff}
+    .plan-chip svg{width:18px;height:18px}
+
+    .toolbar{display:flex;gap:9px;flex-wrap:wrap}
+    .btn{border-radius:15px;padding:11px 15px;font-size:13px;font-weight:700;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:8px;
+      transition:transform .15s,box-shadow .15s,border-color .15s}
+    .btn:hover{transform:translateY(-1px)}.btn:active{transform:translateY(0)}
+    .btn svg{width:17px;height:17px}
+    .btn-save{border:1px solid #4f6f5f;background:linear-gradient(135deg,#24493b,#19382d);color:#d1fae5;box-shadow:0 8px 20px rgba(16,185,129,.08)}
+    .btn-report{border:1px solid #37567c;background:linear-gradient(135deg,#203a5d,#192f4c);color:#dbeafe;box-shadow:0 8px 20px rgba(59,130,246,.08)}
+    .btn-print{border:1px solid #63528d;background:linear-gradient(135deg,#3d315d,#2e2548);color:#ede9fe;box-shadow:0 8px 20px rgba(139,92,246,.08)}
+    .btn-download{border:1px solid #6e592e;background:linear-gradient(135deg,#4f3d1c,#382b17);color:#fef3c7;box-shadow:0 8px 20px rgba(245,158,11,.08)}
+    .btn-neutral{border:1px solid #354258;background:linear-gradient(180deg,#1d2a3d,#182235);color:#f8fafc}
+    .btn-danger{border:1px solid #5d2b2b;background:linear-gradient(180deg,#2a1b1d,#221719);color:#fecaca}
+
+    .page{display:none}.page.active{display:block}
+    .kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+    .metric{background:linear-gradient(180deg,var(--panel),var(--card));border:1px solid var(--border);border-radius:19px;padding:15px}
+    .metric-top{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}
+    .metric-icon{width:34px;height:34px;border-radius:11px;display:grid;place-items:center;background:#1d2a3d;border:1px solid #31425b}
+    .metric-icon svg{width:18px;height:18px}
+    .metric .label{font-size:11px;color:var(--muted)}.metric .value{font-size:28px;font-weight:750;margin-top:7px}.metric .unit{font-size:11px;color:var(--muted)}
+    .metric.highlight{background:linear-gradient(145deg,#fff,#e7edf6);color:#111827;border-color:#fff}.metric.highlight .label,.metric.highlight .unit{color:#64748b}
+    .metric.highlight .metric-icon{background:#dfe7f0;border-color:#cbd5e1}
+
+    .workgrid{display:grid;grid-template-columns:360px 1fr;gap:14px;margin-top:14px}
+    .panel{background:linear-gradient(180deg,#111827,#101722);border:1px solid var(--border);border-radius:21px;padding:17px;box-shadow:0 10px 26px rgba(0,0,0,.12)}
+    .sectionhead{display:flex;justify-content:space-between;align-items:center;gap:12px}
+    .section-title{display:flex;align-items:center;gap:9px}.section-title svg{width:19px;height:19px}
+    h2,h3{margin:0}.panel h3{font-size:15px}.hint{font-size:11px;color:var(--muted);margin-top:4px}
+    label{display:block;font-size:11px;color:#cbd5e1;margin-top:11px}
+    input{width:100%;margin-top:5px;border:1px solid var(--border);background:#0c1424;color:#fff;border-radius:13px;padding:12px;font-size:15px;outline:none}
+    input:focus{border-color:#64748b;box-shadow:0 0 0 3px rgba(100,116,139,.12)}
+    .two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+    .buttons{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+    .results,.machinegrid,.reportgrid,.savedgrid,.planninggrid{display:grid;gap:9px;margin-top:12px}
+    .results{grid-template-columns:repeat(3,1fr)}.machinegrid{grid-template-columns:repeat(3,1fr)}
+    .reportgrid{grid-template-columns:repeat(4,1fr)}.savedgrid{grid-template-columns:repeat(2,1fr)}.planninggrid{grid-template-columns:repeat(3,1fr)}
+    .result,.machineitem,.reportcard,.saveditem,.planningcard{background:linear-gradient(180deg,#182235,#151e2e);border:1px solid var(--border);border-radius:16px;padding:13px}
+    .result span,.machineitem span,.reportcard span,.saveditem span,.planningcard span{font-size:10px;color:var(--muted)}
+    .result b,.machineitem b,.planningcard b{display:block;font-size:21px;margin-top:5px}.reportcard b,.saveditem b{display:block;font-size:13px;margin-top:5px}
+    .planningcard svg{width:20px;height:20px;margin-bottom:8px;color:#cbd5e1}
+    .machinehero{background:linear-gradient(135deg,#202b3b,#172033);border:1px solid var(--border);border-radius:18px;padding:15px;margin-top:13px}
+    .summary{margin-top:12px;background:#0c1424;border:1px solid var(--border);border-radius:14px;padding:12px;color:#dbeafe;font-size:12px;line-height:1.55}
+    .chart{margin-top:14px;border:1px solid var(--border);border-radius:16px;padding:14px;background:#0d1626}
+    .barrow{display:grid;grid-template-columns:145px 1fr 65px;gap:10px;align-items:center;margin:9px 0}
+    .barrow span{font-size:11px;color:var(--muted)}.track{height:10px;background:#253149;border-radius:999px;overflow:hidden}.fill{height:100%;background:linear-gradient(90deg,#fff,#cbd5e1);border-radius:999px}
+    .reportheader{display:flex;justify-content:space-between;gap:12px;align-items:center}
+    .saveditem .smallbtns{display:flex;gap:6px;margin-top:10px}.saveditem .smallbtns button{padding:8px 10px;font-size:11px}
+    .empty{text-align:center;color:var(--muted);font-size:12px;padding:25px}
+    .mobile-nav{display:none}
+
+    @media(max-width:980px){
+      .shell{grid-template-columns:1fr}.sidebar{display:none}.workgrid{grid-template-columns:1fr}.kpis{grid-template-columns:repeat(2,1fr)}
+      .app{padding-bottom:96px}
+      .mobile-nav{display:grid;grid-template-columns:repeat(5,1fr);position:fixed;left:10px;right:10px;bottom:calc(10px + env(safe-area-inset-bottom));
+        z-index:50;background:rgba(15,23,42,.95);backdrop-filter:blur(18px);border:1px solid #2a3850;border-radius:21px;padding:7px;box-shadow:0 16px 36px rgba(0,0,0,.35)}
+      .mobile-nav button{border:0;background:transparent;color:#94a3b8;border-radius:13px;padding:9px 3px;font-size:9px;display:grid;justify-items:center;gap:4px}
+      .mobile-nav button svg{width:18px;height:18px}.mobile-nav button.active{background:#213047;color:#fff}
+    }
+    @media(max-width:560px){
+      .app{padding:9px 9px 100px}.hero{padding:18px}.hero h1{font-size:21px}.hero p{font-size:12px}.two{grid-template-columns:1fr}
+      .kpis,.results,.machinegrid,.reportgrid,.savedgrid,.planninggrid{grid-template-columns:1fr 1fr}
+      .barrow{grid-template-columns:108px 1fr 48px}.toolbar .btn{flex:1 1 calc(50% - 6px)}.plan-chip{font-size:11px;padding:9px}
+    }
+    @media print{
+      body{background:#fff!important;color:#111827!important}
+      .sidebar,.toolbar,.hero,.mobile-nav,.no-print,.buttons,.btn,.plan-chip{display:none!important}
+      .shell,.main{display:block!important}
+      .page{display:none!important}
+      #page-report{display:block!important}
+      #page-report .panel{background:#fff!important;color:#111827!important;border:0!important;box-shadow:none!important;padding:0!important}
+      #page-report .reportheader{margin-bottom:16px}
+      #page-report .reportgrid{grid-template-columns:repeat(2,1fr)!important}
+      #page-report .reportcard{background:#fff!important;color:#111827!important;border:1px solid #d1d5db!important;break-inside:avoid}
+      #page-report .reportcard span{color:#6b7280!important}
+      #page-report .summary{background:#fff!important;color:#111827!important;border:1px solid #d1d5db!important}
+      #page-report::before{content:"REEL TRİKO - ÜRETİM RAPORU";display:block;font-size:22px;font-weight:700;margin-bottom:8px}
+    }
+  </style>
+</head>
+<body>
+<main class="app">
+<div class="shell">
+  <aside class="sidebar">
+    <div class="brand"><div class="logo">R</div><div><b>REEL TRİKO</b><span>Üretim Yönetimi</span></div></div>
+    <div class="nav">
+      <button class="active" data-page="overview"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M4 13h6V4H4v9Zm10 7h6v-9h-6v9ZM4 20h6v-3H4v3Zm10-13h6V4h-6v3Z" stroke-width="1.8"/></svg>Genel Bakış</button>
+      <button data-page="planning"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M7 3v3M17 3v3M4 8h16M5 5h14a1 1 0 0 1 1 1v14H4V6a1 1 0 0 1 1-1Z" stroke-width="1.8"/></svg>Planlama</button>
+      <button data-page="production"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M4 19h16M6 17V8l4 3V8l4 3V5h4v12" stroke-width="1.8"/></svg>Üretim Hesabı</button>
+      <button data-page="machine"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><circle cx="12" cy="12" r="3" stroke-width="1.8"/><path d="M19 12a7 7 0 0 0-.1-1l2-1-2-3-2 1a7 7 0 0 0-1.7-1l-.2-2h-4l-.2 2a7 7 0 0 0-1.7 1l-2-1-2 3 2 1a7 7 0 0 0 0 2l-2 1 2 3 2-1a7 7 0 0 0 1.7 1l.2 2h4l.2-2a7 7 0 0 0 1.7-1l2 1 2-3-2-1c.1-.3.1-.7.1-1Z" stroke-width="1.5"/></svg>Makine Verimi</button>
+      <button data-page="report"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M6 3h9l3 3v15H6V3Z" stroke-width="1.8"/><path d="M9 11h6M9 15h6" stroke-width="1.8"/></svg>Raporlar</button>
+      <button data-page="records"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M5 4h14v16H5V4Zm4 4h6M9 12h6M9 16h4" stroke-width="1.8"/></svg>Kayıtlar</button>
+    </div>
+    <div class="sys"><b>Sistem Durumu</b><div id="sysText">10 makine aktif<br>Hesaplama modülü hazır</div></div>
+  </aside>
+
+  <section class="main">
+    <section class="hero">
+      <div><small>REEL TRİKO • ÜRETİM YÖNETİMİ</small><h1>Üretim Kontrol Merkezi</h1><p>İplik, kapasite, makine verimi ve raporları tek uygulamada yönet.</p></div>
+      <div class="plan-chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M7 3v3M17 3v3M4 8h16M5 5h14a1 1 0 0 1 1 1v14H4V6a1 1 0 0 1 1-1Z" stroke-width="1.8"/></svg>Planlama Aktif</div>
+    </section>
+
+    <div class="toolbar no-print">
+      <button id="saveBtn" class="btn btn-save"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M5 4h12l2 2v14H5V4Zm3 0v6h8V4M8 16h8" stroke-width="1.8"/></svg>Hesabı Kaydet</button>
+      <button id="reportBtn" class="btn btn-report"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M6 3h9l3 3v15H6V3ZM9 11h6M9 15h6" stroke-width="1.8"/></svg>Raporu Aç</button>
+      <button id="printBtn" class="btn btn-print"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M7 8V4h10v4M7 17H5a2 2 0 0 1-2-2v-4a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v4a2 2 0 0 1-2 2h-2M7 14h10v6H7v-6Z" stroke-width="1.8"/></svg>Yazdır</button>
+      <button id="downloadBtn" class="btn btn-download"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M12 3v12m0 0 4-4m-4 4-4-4M5 20h14" stroke-width="1.8"/></svg>Raporu İndir</button>
+    </div>
+
+    <section id="page-overview" class="page active">
+      <div class="kpis">
+        <div class="metric highlight"><div class="metric-top"><div><div class="label">Toplam İplik</div><div id="ovTotal" class="value">29.7</div><div class="unit">kg · fire dahil</div></div><div class="metric-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M7 5h10l2 5-2 9H7l-2-9 2-5Z" stroke-width="1.8"/></svg></div></div></div>
+        <div class="metric"><div class="metric-top"><div><div class="label">1 Makine / 1 Saat</div><div id="ov1h" class="value">1.0</div><div class="unit">adet</div></div><div class="metric-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><circle cx="12" cy="12" r="8" stroke-width="1.8"/><path d="M12 7v5l3 2" stroke-width="1.8"/></svg></div></div></div>
+        <div class="metric"><div class="metric-top"><div><div class="label">1 Makine / 24 Saat</div><div id="ov24h" class="value">24</div><div class="unit">adet</div></div><div class="metric-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M5 19h14M7 17V9l4 3V8l4 3V5h3v12" stroke-width="1.8"/></svg></div></div></div>
+        <div class="metric"><div class="metric-top"><div><div class="label">Tüm Makineler / 24 Saat</div><div id="ovAll24" class="value">240</div><div class="unit">adet</div></div><div class="metric-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M4 18h16M6 16V7h5v9m2 0V4h5v12" stroke-width="1.8"/></svg></div></div></div>
+      </div>
+      <div class="panel" style="margin-top:14px"><div class="section-title"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M4 12h4l2-5 4 10 2-5h4" stroke-width="1.8"/></svg><h3>Genel Özet</h3></div><div id="overviewSummary" class="summary"></div></div>
+    </section>
+
+    <section id="page-planning" class="page">
+      <div class="panel">
+        <div class="section-title"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M7 3v3M17 3v3M4 8h16M5 5h14a1 1 0 0 1 1 1v14H4V6a1 1 0 0 1 1-1Z" stroke-width="1.8"/></svg><h3>Planlama Merkezi</h3></div>
+        <div class="hint">Üretimi günlük kapasiteye göre planla.</div>
+        <div class="planninggrid">
+          <div class="planningcard"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M5 19h14M7 17V9l4 3V8l4 3V5h3v12" stroke-width="1.8"/></svg><span>Planlanan Üretim</span><b id="pQty">60 adet</b></div>
+          <div class="planningcard"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M7 5h10l2 5-2 9H7l-2-9 2-5Z" stroke-width="1.8"/></svg><span>Planlanan İplik</span><b id="pYarn">29.7 kg</b></div>
+          <div class="planningcard"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><circle cx="12" cy="12" r="8" stroke-width="1.8"/><path d="M12 7v5l3 2" stroke-width="1.8"/></svg><span>Tahmini Süre</span><b id="pDays">0.25 gün</b></div>
+          <div class="planningcard"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M4 18h16M6 16V7h5v9m2 0V4h5v12" stroke-width="1.8"/></svg><span>Makine Sayısı</span><b id="pMachines">10</b></div>
+          <div class="planningcard"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M5 5h14v14H5V5Zm3 3h8M8 12h8M8 16h5" stroke-width="1.8"/></svg><span>Model</span><b id="pModel">Ekru Çizgili Triko</b></div>
+          <div class="planningcard"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M4 12h4l2-5 4 10 2-5h4" stroke-width="1.8"/></svg><span>24 Saat Kapasite</span><b id="pCapacity">240 adet</b></div>
+        </div>
+        <div id="planningSummary" class="summary"></div>
+      </div>
+    </section>
+
+    <section id="page-production" class="page">
+      <div class="workgrid">
+        <div class="panel">
+          <div class="section-title"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M5 19h14M7 17V9l4 3V8l4 3V5h3v12" stroke-width="1.8"/></svg><h3>Üretim Girişi</h3></div>
+          <div class="hint">Temel üretim verilerini gir.</div>
+          <label>Model Adı<input id="model" value="Ekru Çizgili Triko"></label>
+          <label>Toplam Üretilecek Adet<input id="quantity" type="number" value="60"></label>
+          <div class="two"><label>Ürün Gramajı (kg)<input id="weight" type="number" step="0.001" value="0.450"></label><label>Fire / Hata (%)<input id="waste" type="number" step="0.1" value="10"></label></div>
+          <div class="two"><label>Makine Sayısı<input id="machines" type="number" value="10"></label><label>1 Ürün Süresi (dk)<input id="minutes" type="number" step="0.1" value="60"></label></div>
+          <div class="buttons"><button id="calcBtn" class="btn btn-save">Hesapla</button><button id="clearBtn" class="btn btn-neutral">Temizle</button></div>
+        </div>
+        <div class="panel">
+          <div class="section-title"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M4 12h4l2-5 4 10 2-5h4" stroke-width="1.8"/></svg><h3>Canlı Hesap Sonucu</h3></div>
+          <div class="hint">Veriler değiştikçe otomatik yenilenir.</div>
+          <div class="results">
+            <div class="result"><span>Net İplik</span><b id="rawKg">27.0 kg</b></div><div class="result"><span>Fire Miktarı</span><b id="wasteKg">2.7 kg</b></div><div class="result"><span>Toplam İplik</span><b id="totalKg">29.7 kg</b></div>
+            <div class="result"><span>Saatlik Toplam</span><b id="hourlyTotal">10.0 adet</b></div><div class="result"><span>Tahmini Süre</span><b id="days">0.25 gün</b></div><div class="result"><span>Makine Başına Plan</span><b id="perMachinePlan">6.0 adet</b></div>
+          </div>
+          <div id="productionSummary" class="summary"></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="page-machine" class="page">
+      <div class="panel">
+        <div class="sectionhead"><div><div class="section-title"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><circle cx="12" cy="12" r="3" stroke-width="1.8"/><path d="M19 12a7 7 0 0 0-.1-1l2-1-2-3-2 1a7 7 0 0 0-1.7-1l-.2-2h-4l-.2 2a7 7 0 0 0-1.7 1l-2-1-2 3 2 1a7 7 0 0 0 0 2l-2 1 2 3 2-1a7 7 0 0 0 1.7 1l.2 2h4l.2-2a7 7 0 0 0 1.7-1l2 1 2-3-2-1c.1-.3.1-.7.1-1Z" stroke-width="1.4"/></svg><h3>Makine Verim Analizi</h3></div><div class="hint">Tek makine ve tüm makineler için kapasite.</div></div><span id="machineModel" style="font-size:11px;color:var(--muted)"></span></div>
+        <div class="machinehero"><div class="machinegrid">
+          <div class="machineitem"><span>1 MAKİNE / 1 SAAT</span><b id="m1">1.0 adet</b></div><div class="machineitem"><span>1 MAKİNE / 8 SAAT</span><b id="m8">8.0 adet</b></div><div class="machineitem"><span>1 MAKİNE / 24 SAAT</span><b id="m24">24.0 adet</b></div>
+          <div class="machineitem"><span>TÜM MAKİNELER / 1 SAAT</span><b id="a1">10.0 adet</b></div><div class="machineitem"><span>TÜM MAKİNELER / 8 SAAT</span><b id="a8">80.0 adet</b></div><div class="machineitem"><span>TÜM MAKİNELER / 24 SAAT</span><b id="a24">240.0 adet</b></div>
+        </div></div>
+        <div class="chart"><h3>Kapasite Karşılaştırması</h3>
+          <div class="barrow"><span>1 Makine / 8 Saat</span><div class="track"><div id="barM8" class="fill"></div></div><span id="barM8v">8</span></div>
+          <div class="barrow"><span>1 Makine / 24 Saat</span><div class="track"><div id="barM24" class="fill"></div></div><span id="barM24v">24</span></div>
+          <div class="barrow"><span>Tüm / 8 Saat</span><div class="track"><div id="barA8" class="fill"></div></div><span id="barA8v">80</span></div>
+          <div class="barrow"><span>Tüm / 24 Saat</span><div class="track"><div id="barA24" class="fill"></div></div><span id="barA24v">240</span></div>
+        </div>
+        <div id="machineSummary" class="summary"></div>
+      </div>
+    </section>
+
+    <section id="page-report" class="page">
+      <div class="panel">
+        <div class="reportheader"><div><div class="section-title"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M6 3h9l3 3v15H6V3ZM9 11h6M9 15h6" stroke-width="1.8"/></svg><h3>Üretim Raporu</h3></div><div class="hint">Temiz baskı düzeni.</div></div><span id="reportDate" style="font-size:11px;color:var(--muted)"></span></div>
+        <div class="reportgrid">
+          <div class="reportcard"><span>Model</span><b id="rModel"></b></div><div class="reportcard"><span>Toplam Adet</span><b id="rQty"></b></div><div class="reportcard"><span>Ürün Gramajı</span><b id="rWeight"></b></div><div class="reportcard"><span>Fire Oranı</span><b id="rWastePct"></b></div>
+          <div class="reportcard"><span>Net İplik</span><b id="rRaw"></b></div><div class="reportcard"><span>Fire Miktarı</span><b id="rWasteKg"></b></div><div class="reportcard"><span>Toplam İplik</span><b id="rTotal"></b></div><div class="reportcard"><span>Makine Sayısı</span><b id="rMachines"></b></div>
+          <div class="reportcard"><span>1 Makine / 1 Saat</span><b id="r1h"></b></div><div class="reportcard"><span>1 Makine / 8 Saat</span><b id="r8h"></b></div><div class="reportcard"><span>1 Makine / 24 Saat</span><b id="r24h"></b></div><div class="reportcard"><span>Tüm Makineler / 24 Saat</span><b id="rAll24"></b></div>
+          <div class="reportcard"><span>Tahmini Süre</span><b id="rDays"></b></div><div class="reportcard"><span>Makine Başına Plan</span><b id="rPlan"></b></div>
+        </div>
+        <div id="reportSummary" class="summary"></div>
+        <div class="buttons no-print"><button id="reportPrintBtn" class="btn btn-print">Yazdır</button><button id="reportDownloadBtn" class="btn btn-download">Raporu İndir</button></div>
+      </div>
+    </section>
+
+    <section id="page-records" class="page">
+      <div class="panel">
+        <div class="sectionhead"><div><div class="section-title"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M5 4h14v16H5V4Zm4 4h6M9 12h6M9 16h4" stroke-width="1.8"/></svg><h3>Kayıtlı Hesaplar</h3></div><div class="hint">Kaydettiğin hesapları buradan aç.</div></div><button id="clearRecords" class="btn btn-danger">Tümünü Sil</button></div>
+        <div id="recordsList" class="savedgrid"></div>
+      </div>
+    </section>
+  </section>
+</div>
+
+<nav class="mobile-nav no-print">
+  <button class="active" data-page="overview"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M4 13h6V4H4v9Zm10 7h6v-9h-6v9ZM4 20h6v-3H4v3Zm10-13h6V4h-6v3Z" stroke-width="1.8"/></svg>Ana</button>
+  <button data-page="planning"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M7 3v3M17 3v3M4 8h16M5 5h14a1 1 0 0 1 1 1v14H4V6a1 1 0 0 1 1-1Z" stroke-width="1.8"/></svg>Plan</button>
+  <button data-page="production"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M5 19h14M7 17V9l4 3V8l4 3V5h3v12" stroke-width="1.8"/></svg>Hesap</button>
+  <button data-page="machine"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><circle cx="12" cy="12" r="3" stroke-width="1.8"/><path d="M19 12a7 7 0 0 0-.1-1l2-1-2-3-2 1a7 7 0 0 0-1.7-1l-.2-2h-4l-.2 2a7 7 0 0 0-1.7 1l-2-1-2 3 2 1a7 7 0 0 0 0 2l-2 1 2 3 2-1a7 7 0 0 0 1.7 1l.2 2h4l.2-2a7 7 0 0 0 1.7-1l2 1 2-3-2-1c.1-.3.1-.7.1-1Z" stroke-width="1.4"/></svg>Makine</button>
+  <button data-page="report"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M6 3h9l3 3v15H6V3ZM9 11h6M9 15h6" stroke-width="1.8"/></svg>Rapor</button>
+</nav>
+</main>
+
+<script>
+  const $=id=>document.getElementById(id),num=id=>Math.max(0,Number($(id).value)||0);
+  let state={};
+
+  function switchPage(name){
+    document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+    document.querySelectorAll('[data-page]').forEach(b=>b.classList.remove('active'));
+    const page=$('page-'+name);if(page)page.classList.add('active');
+    document.querySelectorAll(`[data-page="${name}"]`).forEach(b=>b.classList.add('active'));
+    window.scrollTo({top:0,behavior:'smooth'});
+  }
+  document.querySelectorAll('[data-page]').forEach(btn=>btn.addEventListener('click',()=>switchPage(btn.dataset.page)));
+
+  function calculate(){
+    const model=$('model').value.trim()||'İsimsiz Model';
+    const qty=num('quantity'),weight=num('weight'),waste=num('waste'),machines=num('machines'),minutes=num('minutes');
+    const raw=qty*weight,wasteKg=raw*waste/100,total=raw+wasteKg;
+    const oneHour=minutes>0?60/minutes:0,one8=oneHour*8,one24=oneHour*24,all1=oneHour*machines,all8=one8*machines,all24=one24*machines;
+    const days=all24>0?qty/all24:0,perMachinePlan=machines>0?qty/machines:0;
+    state={model,qty,weight,waste,machines,minutes,raw,wasteKg,total,oneHour,one8,one24,all1,all8,all24,days,perMachinePlan,date:new Date().toLocaleString('tr-TR')};
+
+    $('rawKg').textContent=raw.toFixed(1)+' kg';$('wasteKg').textContent=wasteKg.toFixed(1)+' kg';$('totalKg').textContent=total.toFixed(1)+' kg';
+    $('hourlyTotal').textContent=all1.toFixed(1)+' adet';$('days').textContent=days.toFixed(2)+' gün';$('perMachinePlan').textContent=perMachinePlan.toFixed(1)+' adet';
+    $('ovTotal').textContent=total.toFixed(1);$('ov1h').textContent=oneHour.toFixed(1);$('ov24h').textContent=one24.toFixed(0);$('ovAll24').textContent=all24.toFixed(0);
+    $('m1').textContent=oneHour.toFixed(1)+' adet';$('m8').textContent=one8.toFixed(1)+' adet';$('m24').textContent=one24.toFixed(1)+' adet';
+    $('a1').textContent=all1.toFixed(1)+' adet';$('a8').textContent=all8.toFixed(1)+' adet';$('a24').textContent=all24.toFixed(1)+' adet';$('machineModel').textContent=model;
+
+    $('pQty').textContent=qty+' adet';$('pYarn').textContent=total.toFixed(1)+' kg';$('pDays').textContent=days.toFixed(2)+' gün';
+    $('pMachines').textContent=machines;$('pModel').textContent=model;$('pCapacity').textContent=all24.toFixed(1)+' adet';
+
+    const max=Math.max(all24,1),setBar=(id,val)=>$(id).style.width=Math.max(2,Math.min(100,val/max*100))+'%';
+    setBar('barM8',one8);setBar('barM24',one24);setBar('barA8',all8);setBar('barA24',all24);
+    $('barM8v').textContent=one8.toFixed(0);$('barM24v').textContent=one24.toFixed(0);$('barA8v').textContent=all8.toFixed(0);$('barA24v').textContent=all24.toFixed(0);
+
+    const summary=`${model}: ${qty} adet üretim için ${raw.toFixed(1)} kg net iplik + ${wasteKg.toFixed(1)} kg fire = ${total.toFixed(1)} kg toplam iplik gerekir. ${machines} makine ile tahmini süre ${days.toFixed(2)} gündür.`;
+    $('productionSummary').textContent=summary;$('overviewSummary').textContent=summary;
+    $('planningSummary').textContent=`Plan: ${qty} adet üretim, ${total.toFixed(1)} kg toplam iplik, ${machines} makine ve ${days.toFixed(2)} günlük tahmini süre.`;
+    $('machineSummary').textContent=`1 makine saatte ${oneHour.toFixed(1)} adet, 8 saatte ${one8.toFixed(1)} adet, 24 saatte ${one24.toFixed(1)} adet üretir. ${machines} makine 24 saatte ${all24.toFixed(1)} adet kapasiteye ulaşır.`;
+    $('sysText').innerHTML=`${machines} makine aktif<br>1 makine/saat: ${oneHour.toFixed(1)} adet`;
+    updateReport();
+  }
+
+  function updateReport(){
+    const s=state;
+    $('reportDate').textContent='Rapor: '+s.date;$('rModel').textContent=s.model;$('rQty').textContent=s.qty+' adet';$('rWeight').textContent=s.weight.toFixed(3)+' kg';
+    $('rWastePct').textContent='%'+s.waste.toFixed(1);$('rRaw').textContent=s.raw.toFixed(1)+' kg';$('rWasteKg').textContent=s.wasteKg.toFixed(1)+' kg';$('rTotal').textContent=s.total.toFixed(1)+' kg';
+    $('rMachines').textContent=s.machines;$('r1h').textContent=s.oneHour.toFixed(1)+' adet';$('r8h').textContent=s.one8.toFixed(1)+' adet';$('r24h').textContent=s.one24.toFixed(1)+' adet';
+    $('rAll24').textContent=s.all24.toFixed(1)+' adet';$('rDays').textContent=s.days.toFixed(2)+' gün';$('rPlan').textContent=s.perMachinePlan.toFixed(1)+' adet';
+    $('reportSummary').textContent=`${s.model} için rapor: ${s.qty} adet hedef, ${s.total.toFixed(1)} kg toplam iplik, ${s.machines} makine, 24 saatte ${s.all24.toFixed(1)} adet toplam kapasite.`;
+  }
+
+  function reportText(){
+    const s=state;return ['REEL TRİKO - ÜRETİM RAPORU','Tarih: '+s.date,'','Model: '+s.model,'Toplam Adet: '+s.qty,'Ürün Gramajı: '+s.weight.toFixed(3)+' kg',
+      'Fire Oranı: %'+s.waste.toFixed(1),'Net İplik: '+s.raw.toFixed(1)+' kg','Fire Miktarı: '+s.wasteKg.toFixed(1)+' kg','Toplam İplik: '+s.total.toFixed(1)+' kg',
+      'Makine Sayısı: '+s.machines,'1 Makine / 1 Saat: '+s.oneHour.toFixed(1)+' adet','1 Makine / 8 Saat: '+s.one8.toFixed(1)+' adet',
+      '1 Makine / 24 Saat: '+s.one24.toFixed(1)+' adet','Tüm Makineler / 24 Saat: '+s.all24.toFixed(1)+' adet','Tahmini Süre: '+s.days.toFixed(2)+' gün'].join('\n');
+  }
+  function downloadReport(){calculate();const blob=new Blob([reportText()],{type:'text/plain;charset=utf-8'}),url=URL.createObjectURL(blob),a=document.createElement('a');
+    a.href=url;a.download='reel-triko-uretim-raporu.txt';document.body.appendChild(a);a.click();a.remove();URL.revokeObjectURL(url)}
+
+  function saveRecord(){calculate();const items=JSON.parse(localStorage.getItem('reelV3Records')||'[]');items.unshift({...state,id:Date.now()});localStorage.setItem('reelV3Records',JSON.stringify(items.slice(0,50)));renderRecords()}
+  function renderRecords(){
+    const items=JSON.parse(localStorage.getItem('reelV3Records')||'[]'),box=$('recordsList');if(!items.length){box.innerHTML='<div class="empty">Henüz kayıt yok.</div>';return}
+    box.innerHTML=items.map(i=>`<div class="saveditem"><span>${i.date}</span><b>${escapeHtml(i.model)}</b><span>${i.qty} adet • ${i.total.toFixed(1)} kg • ${i.machines} makine</span>
+      <div class="smallbtns"><button class="btn btn-neutral openrec" data-id="${i.id}">Aç</button><button class="btn btn-danger delrec" data-id="${i.id}">Sil</button></div></div>`).join('');
+    document.querySelectorAll('.openrec').forEach(b=>b.addEventListener('click',()=>{const item=items.find(x=>String(x.id)===b.dataset.id);if(!item)return;
+      $('model').value=item.model;$('quantity').value=item.qty;$('weight').value=item.weight;$('waste').value=item.waste;$('machines').value=item.machines;$('minutes').value=item.minutes;calculate();switchPage('production')}));
+    document.querySelectorAll('.delrec').forEach(b=>b.addEventListener('click',()=>{localStorage.setItem('reelV3Records',JSON.stringify(items.filter(x=>String(x.id)!==b.dataset.id)));renderRecords()}));
+  }
+  function escapeHtml(t){return String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#039;'}[c]))}
+
+  ['model','quantity','weight','waste','machines','minutes'].forEach(id=>$(id).addEventListener('input',calculate));
+  $('calcBtn').addEventListener('click',calculate);$('clearBtn').addEventListener('click',()=>{$('model').value='';['quantity','weight','waste','machines','minutes'].forEach(id=>$(id).value='');calculate()});
+  $('reportBtn').addEventListener('click',()=>{calculate();switchPage('report')});
+  $('printBtn').addEventListener('click',()=>{calculate();switchPage('report');setTimeout(()=>window.print(),120)});
+  $('downloadBtn').addEventListener('click',downloadReport);$('reportPrintBtn').addEventListener('click',()=>{calculate();window.print()});$('reportDownloadBtn').addEventListener('click',downloadReport);
+  $('saveBtn').addEventListener('click',saveRecord);$('clearRecords').addEventListener('click',()=>{if(confirm('Tüm kayıtları silmek istiyor musun?')){localStorage.removeItem('reelV3Records');renderRecords()}});
+
+  if('serviceWorker' in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register('service-worker.js').catch(()=>{}))}
+  calculate();renderRecords();
+</script>
+</body>
+</html>
